@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>WhatsApp Message Scheduler</h1>
+            <p class="subtitle">Automated communications ledger</p>
+        </header>
+
+        <section class="status-panel" id="statusPanel">
+            <p>Connecting to WhatsApp Client... <span class="spinner"></span></p>
+        </section>
+
+        <main id="mainForm" style="display: none;">
+            <form id="scheduleForm">
+                <div class="form-group">
+                    <label for="contactInput">Search & Select Contact</label>
+                    <input type="text" id="contactInput" list="contactList" required placeholder="Loading contacts... Search by name" autocomplete="off">
+                    <datalist id="contactList"></datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageText">Message Body</label>
+                    <textarea id="messageText" rows="6" required placeholder="Type your message here..."></textarea>
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="scheduleDate">Date</label>
+                        <input type="date" id="scheduleDate" required>
+                    </div>
+                    <div class="half-width">
+                        <label for="scheduleTime">Time</label>
+                        <input type="time" id="scheduleTime" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Schedule Transmission</button>
+            </form>
+            <div id="feedback" class="feedback"></div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
